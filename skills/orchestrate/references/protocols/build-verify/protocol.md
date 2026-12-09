@@ -20,7 +20,7 @@ design in the plan already and needs none.
 | Seat | Who | Does |
 |---|---|---|
 | `w1` … `w<n>` | builders, the plugin's `swarm-worker` agent, each in its own worktree | build: the task posted to it, merged onto the run's branch; verify: on call, `done verify` at once |
-| `v1` … `v<m>` | verifiers, the plugin's `verifier` agent, no worktree of their own beyond the detached one they check out | build: idle, `done build` at once; verify: the steps its own message gives it, on **its own instance** (its port range, data copy and browser profile, per the swarm-board skill's `references/machine.md`), started by it on the merged sha and stopped by its PID before it posts; one findings table each |
+| `v1` … `v<m>` | verifiers, the plugin's `verifier` agent, no worktree of their own beyond the detached one they check out | build: idle, `done build` at once; verify: the steps its own message gives it, on **its own instance** (its port range, data copy and browser profile, per the swarm-board skill's `references/machine.md`), started by it on the merged sha and stopped by its PID before it posts (the shakedown's seat keeps its up until the run closes, `references/shakedown-phase.md`); one findings table each |
 
 **One instance only** (the charter says the product cannot run twice): the verifiers still get
 disjoint steps, and you open their walks on the one instance one at a time (`phase verify --for <vN>`).
@@ -62,7 +62,8 @@ the goal (with its cap), N iterations, or unbounded.
 | **build `<k>`** | each its task: change, test, merge onto the branch, report to `@orchestrator`, `done build` | `done build` at once | re-run each task's done-when on the merged branch; `all-done` then open verify |
 | **verify `<k>`** | on call: answer a verifier's question on the thread, change nothing; `done verify` | each its own steps on its own instance, one findings table to `@orchestrator`, `done verify` | the judged table (below), then the goal's state, then build `<k+1>` or the close |
 
-- **A shakedown** (charter `shakedown:`) runs between a build and its verify:
+- **A shakedown** (charter `shakedown:`) runs between a build and its verify, proposed by default
+  when the verify walks the running product (this protocol then reads as build-shakedown-verify):
   the `orchestrate` skill's `references/shakedown-phase.md`.
 - **Build 1 is the work asked**; every later build is the judged table's rows that stand.
 - **A verifier stopped by a blocker posts its partial table at once**, with where it stopped;

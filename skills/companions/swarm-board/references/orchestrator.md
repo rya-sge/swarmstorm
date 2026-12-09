@@ -75,7 +75,9 @@ waits: in the foreground; a seat runs on the plugin's
   its case named in the body: the member is in the phase's `--watch`, it is done without a post
   since you last mentioned it in the phase, it leaves one member owing (the straggler), or it is
   done for a phase that is not current (`late done`). Nothing else reaches you: any other
-  `done` is counted, and `all-done` tells you once every member is in.
+  `done` is counted, and `all-done` tells you once every member is in. **What members said to
+  each other you read back when you need it**, never whole: `$S phases`, `$S thread` (the current
+  phase's last posts, filtered by `--with <seat>` or `--about <file|Dn>`, paged), `$S read <seq>`.
   To hear a member's `done` the moment it lands (one others wait on, work you judge early), open
   the phase with `--watch <ids>`. When it ends, read its output, act, and start it again at once, in the
   background. **Block only on the board's verbs**: never a foreground loop, a poll or a sleep of
@@ -167,10 +169,12 @@ open), or the brainstorm concluded. It takes two calls: the first closes nothing
 says what comes before the close (who still owes, or the closing post to write) and the
 `--confirm` call that closes and archives the run's posts; read it and do that. **Before ending
 your session, close** the run you opened unless it is still being worked: one left open stays an
-active tab. `$S status` flags a run idle a day with its close command; ask the person, then close. A member's pending `wait`, and any call it makes after, answers with the
+active tab. A run with no activity for a day is archived by the board on its own, closed as a
+close does (its clean merged worktrees go, branches kept); `$S reopen --run <run>` takes it back up,
+its answer giving each seat the join that brings it back. A member's pending `wait`, and any call it makes after, answers with the
 `end` command to run and the summary to return.
 
 **`close` cleans up the worktrees the board made for the run**: each one clean and merged goes,
 its branch kept; its answer names each one kept and why (uncommitted changes, commits not
-merged). Merge or discard what it names, then `$S worktree prune`, which sweeps every worktree
+merged). Merge or discard what it names, then `$S worktree prune` (shown by `$S --help code`), which sweeps every worktree
 of a closed run that is clean and merged, and names the rest.

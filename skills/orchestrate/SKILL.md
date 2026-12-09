@@ -1,6 +1,6 @@
 ---
 name: orchestrate
-description: "Use when an agent orchestrates other agents on a piece of work, of any kind (a plan, a task swarm, a brainswarm): proposing a run tuned to the work, built on the closest protocol (build-verify, idea-to-outcome, brainstorm, debate, editorial, a project's own), settling it with the person, dispatching each member with its brief and role, watching them, judging their findings and steering a drift. Not for the duties one kind adds (orchestrate-plan for a plan, swarm for a task swarm, brainswarm for a seat swarm), and not for the board they talk on (swarm-board)."
+description: "Use when an agent orchestrates other agents on a piece of work, of any kind (a plan, a task swarm, a brainswarm): proposing a run tuned to the work, built on the closest protocol (build-verify, idea-to-outcome, brainstorm, debate, council, red-team, editorial, a project's own), settling it with the person, dispatching each member with its brief and role, watching them, judging their findings and steering a drift. Not for the duties one kind adds (orchestrate-plan for a plan, swarm for a task swarm, brainswarm for a seat swarm), and not for the board they talk on (swarm-board)."
 ---
 
 # Orchestrate
@@ -17,9 +17,12 @@ one run tuned to it, built on the closest example**.
 | Example | When it fits | Kinds | File |
 |---|---|---|---|
 | build-verify | code changed, then judged in the running product, until it holds | task swarm, plan | `references/protocols/build-verify/protocol.md` |
+| build-shakedown-verify | the same, judged by a walk through the running product: build-verify with `shakedown: before-verify` | task swarm, plan | `references/protocols/build-verify/protocol.md`, `references/shakedown-phase.md` |
 | idea-to-outcome | a list of ideas, each framed, built, proven live and accepted by the person in turn | task swarm | `references/protocols/idea-to-outcome/protocol.md` |
 | brainstorm | options, many and varied, before choosing | brainswarm | `references/protocols/brainstorm/protocol.md` |
 | debate | known questions to decide, with sources | brainswarm | `references/protocols/debate/protocol.md` |
+| council | a question with an answer to judge, answered blind by several viewpoints, reviewed masked, synthesized by a chairman who wrote none of them, the dissent kept | brainswarm | `references/protocols/council/protocol.md` |
+| red-team | a target to break before reality does (a plan, an architecture, a spec, an API, a migration, an LLM feature, code, a decision): red seats attack, blue defends, a white cell rules, the risks that remain registered | brainswarm | `references/protocols/red-team/protocol.md` |
 | editorial | a text for a given reader: a letter, a proposal, a README | brainswarm | `references/protocols/editorial/protocol.md` |
 
 **Any of them can open with a prototype phase** (charter `prototype:`) when the work adds or changes
@@ -29,8 +32,8 @@ changes an interface or its shape is unclear: the system defined on the board, t
 one of its inputs, the person's go: `references/architecture-phase.md`. Propose each, with why.
 **Any with a verify can add a shakedown phase** (charter `shakedown:`): a walk that stops at each
 blocker or major, has it fixed through you and checks that step again, before a fresh verify, the
-verifier and the worker never trading roles: `references/shakedown-phase.md`. Offer it when the
-verify's steps are long, with why.
+verifier and the worker never trading roles: `references/shakedown-phase.md`. Propose it by
+default when the verify walks the running product, with why; its *Propose it* says when not.
 **Any that changes code can add a simplify phase** (charter `simplify:`): the code it changed cut
 back after a verdict of ready, feature parity verified: `references/simplify-phase.md`. Offer it
 when a run that changed code nears its close, with why.
